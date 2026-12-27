@@ -369,6 +369,11 @@
     border-radius: var(--radius-pill);
   }
 
+  .play-btn[aria-pressed="false"] #icon-pause,
+  .play-btn[aria-pressed="true"] #icon-play {
+    display: none;
+  }
+
   .play-btn:hover {
     filter: brightness(1.08);
   }

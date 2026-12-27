@@ -37,8 +37,6 @@ const el = {
   validTime: document.getElementById("valid-time"),
   stepOffset: document.getElementById("step-offset"),
   btnPlay: document.getElementById("btn-play"),
-  iconPlay: document.getElementById("icon-play"),
-  iconPause: document.getElementById("icon-pause"),
   btnPrev: document.getElementById("btn-prev"),
   btnNext: document.getElementById("btn-next"),
   legendTitle: document.getElementById("legend-title"),
@@ -260,8 +258,6 @@ function togglePlayback(forceState) {
   state.playing = next;
   el.btnPlay.setAttribute("aria-pressed", String(next));
   el.btnPlay.setAttribute("aria-label", next ? "Pause forecast animation" : "Play forecast animation");
-  el.iconPlay.hidden = next;
-  el.iconPause.hidden = !next;
 
   clearInterval(state.playTimer);
   if (next && state.manifest) {
