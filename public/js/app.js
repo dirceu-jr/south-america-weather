@@ -439,6 +439,9 @@ async function init() {
     maxBounds: [[-62, -92], [20, -24]],
     maxBoundsViscosity: 0.7,
   });
+  map.attributionControl?.setPrefix(
+    '<a href="https://leafletjs.com" title="A JavaScript library for interactive maps">Leaflet</a>'
+  );
 
   syncBasemap();
   h3Layer = createH3CanvasLayer();
