@@ -33,7 +33,6 @@ const state = {
 };
 
 const el = {
-  runBadge: document.getElementById("run-badge"),
   stepSlider: document.getElementById("step-slider"),
   validTime: document.getElementById("valid-time"),
   stepOffset: document.getElementById("step-offset"),
@@ -402,16 +401,12 @@ async function init() {
     state.manifest = JSON.parse(text);
 
     el.stepSlider.max = String(Math.max(0, state.manifest.steps.length - 1));
-    el.runBadge.textContent = state.manifest.synthetic
-      ? `${state.manifest.run_id} (sample)`
-      : `IFS ${state.manifest.run_id}`;
     el.metaModel.textContent = state.manifest.model;
     el.metaSource.textContent = state.manifest.source;
     el.metaRun.textContent = state.manifest.run_time;
 
     await renderCurrentView();
   } catch (err) {
-    el.runBadge.textContent = "Offline";
     showToast(`Unable to load forecast manifest: ${err.message}`, 6000);
   }
 }
