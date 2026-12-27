@@ -1,0 +1,9 @@
+{
+  "name": "Weather Lite",
+  "short_name": "Weather Lite",
+  "description": "Low-bandwidth South America weather forecast powered by ECMWF IFS and Uber H3",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09111f",
+  "theme_color": "#0369a1"
+}

@@ -1,0 +1,13 @@
+[project]
+name = "weather-lite"
+version = "0.1.0"
+description = "Weather Lite — Low-bandwidth South America ECMWF IFS + H3 web app on Cloudflare Python Workers"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "workers-py>=1.9.0",
+    "workers-runtime-sdk",
+    "pytest>=8.3.0",
+]

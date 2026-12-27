@@ -1,0 +1,72 @@
+name: Daily ECMWF IFS Ingest
+
+on:
+  schedule:
+    # ECMWF IFS 00Z open data is typically complete by ~06:45-07:15 UTC
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Data source (ecmwf or synthetic)"
+        required: false
+        default: "ecmwf"
+        type: choice
+        options:
+          - ecmwf
+          - synthetic
+      ecmwf_mirror:
+        description: "ECMWF Open Data mirror"
+        required: false
+        default: "ecmwf"
+        type: choice
+        options:
+          - ecmwf
+          - aws
+          - azure
+          - google
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-ecmwf-ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ecCodes system library
+        if: ${{ (inputs.source || 'ecmwf') == 'ecmwf' }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libeccodes0 libeccodes-dev
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install pipeline dependencies
+        working-directory: pipeline
+        run: uv sync --extra ecmwf --extra r2
+
+      - name: Fetch ECMWF IFS and build South America H3 binaries
+        working-directory: pipeline
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET || 'weather-lite-data' }}
+        run: |
+          uv run weather-ingest \
+            --source "${{ inputs.source || 'ecmwf' }}" \
+            --ecmwf-mirror "${{ inputs.ecmwf_mirror || 'ecmwf' }}" \
+            --output-dir ../output \
+            --upload-r2 \
+            --r2-bucket "$R2_BUCKET" \
+            --keep-runs 5

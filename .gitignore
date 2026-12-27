@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv-workers/
+python_modules/
+pylock.toml
+*.egg-info/
+.pytest_cache/
+
+# Node / Wrangler
+node_modules/
+.wrangler/
+.dev.vars
+
+# Pipeline scratch / GRIB downloads
+pipeline/.cache/
+pipeline/tmp/
+*.grib2
+*.grib2.*.idx
+output/
+
+# OS / Editor
+.DS_Store
+.env
+.env.local
