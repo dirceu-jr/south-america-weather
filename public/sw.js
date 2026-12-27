@@ -5,7 +5,7 @@
  *  - NetworkFirst for HTML navigation
  */
 
-const SHELL_CACHE = "weather-lite-shell-v1";
+const SHELL_CACHE = "weather-lite-shell-v2";
 const DATA_CACHE = "weather-lite-data-v1";
 const MAX_DATA_ENTRIES = 80;
 
@@ -22,7 +22,6 @@ self.addEventListener("install", (event) => {
         "/js/decoder.js",
         "/js/h3-layer.js",
         "/js/scales.js",
-        "/js/sa-outline.js",
       ])
     )
   );

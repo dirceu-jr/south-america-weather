@@ -19,7 +19,6 @@ GitHub Actions (daily 07:30 UTC)
 - **Zero GeoJSON polygons over the wire**: H3 cell IDs are shipped once per resolution (`WLG1`, ~8 KB gzipped for r3) and hexagon boundaries are computed client-side by `h3-js`.
 - **Columnar `int16`/`uint16` weather frames (`WLF1`)**: All four fields (`2t`, 6h `tp`, `10u`, `10v`) at 0.1 unit precision are packed per timestep in H3-sorted order (~6–10 KB gzipped at r3, ~35–55 KB gzipped at r4).
 - **Adaptive H3 resolution**: Starts at continent-level H3 `r3` (~60 km) and lazy-loads regional `r4` (~22 km, matching ECMWF's native 0.25° grid) only when zooming in (`zoom >= 6`).
-- **Zero-Tile Vector Map mode**: Toggleable (and auto-enabled when `navigator.connection.saveData` is active) to render an inline South America vector outline with zero external map tile downloads.
 - **Edge & Service Worker caching**: Immutable run binaries carry `Cache-Control: public, max-age=31536000, immutable`, ETag `304 Not Modified`, and `CacheFirst` Service Worker caching.
 
 ## Project Structure

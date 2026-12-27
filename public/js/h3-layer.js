@@ -77,7 +77,6 @@ export function createH3CanvasLayer() {
       this._grid = null;
       this._frame = null;
       this._variable = "tp";
-      this._showWindArrows = true;
       this._highlightIdx = -1;
       this._rafId = 0;
     },
@@ -112,11 +111,6 @@ export function createH3CanvasLayer() {
 
     setVariable(variable) {
       this._variable = variable;
-      this._scheduleDraw();
-    },
-
-    setShowWindArrows(enabled) {
-      this._showWindArrows = enabled;
       this._scheduleDraw();
     },
 
@@ -197,8 +191,8 @@ export function createH3CanvasLayer() {
         if (drawStroke) ctx.stroke();
       }
 
-      // Wind direction arrows when Wind layer is active
-      if (this._variable === "wind" && this._showWindArrows) {
+      // Always display wind direction arrows when Wind layer is active
+      if (this._variable === "wind") {
         this._drawWindArrows(ctx, grid, frame, south, north, west, east, zoom);
       }
 

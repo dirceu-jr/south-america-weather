@@ -5,7 +5,6 @@
 
 import { decodeFrame, decodeGrid } from "./decoder.js";
 import { createH3CanvasLayer, precomputeGridGeometry } from "./h3-layer.js";
-import { SOUTH_AMERICA_COAST, REFERENCE_CITIES } from "./sa-outline.js";
 import { LAYER_META, formatBytes, legendGradient, windCompass } from "./scales.js";
 
 // Feature-detect native Popover API and conditionally load polyfill only if missing
@@ -23,8 +22,6 @@ const state = {
   stepIndex: 0,
   resMode: "auto", // "auto" | "3" | "4"
   activeRes: 3,
-  liteMap: Boolean(navigator.connection?.saveData),
-  showWindArrows: true,
   playing: false,
   playTimer: 0,
   pinnedCell: null,
@@ -37,8 +34,6 @@ const state = {
 
 const el = {
   runBadge: document.getElementById("run-badge"),
-  resBadge: document.getElementById("res-badge"),
-  netBadge: document.getElementById("net-badge"),
   stepSlider: document.getElementById("step-slider"),
   validTime: document.getElementById("valid-time"),
   stepOffset: document.getElementById("step-offset"),
@@ -57,8 +52,6 @@ const el = {
   insRain: document.getElementById("ins-rain"),
   insWind: document.getElementById("ins-wind"),
   insClose: document.getElementById("ins-close"),
-  toggleLiteMap: document.getElementById("toggle-lite-map"),
-  toggleWindArrows: document.getElementById("toggle-wind-arrows"),
   resolutionSelect: document.getElementById("resolution-select"),
   cityList: document.getElementById("city-list"),
   metaModel: document.getElementById("meta-model"),
@@ -70,14 +63,11 @@ const el = {
 
 let map;
 let tileLayer = null;
-let vectorBasemapGroup = null;
 let h3Layer = null;
 
 function trackBytes(size) {
   state.bytesTransferred += size;
-  const formatted = formatBytes(state.bytesTransferred);
-  el.netBadge.textContent = formatted;
-  el.metaBytes.textContent = formatted;
+  el.metaBytes.textContent = formatBytes(state.bytesTransferred);
 }
 
 function showToast(message, durationMs = 2800) {
@@ -193,7 +183,6 @@ async function renderCurrentView() {
   const res = targetResolution();
   const step = state.manifest.steps[state.stepIndex];
   state.activeRes = res;
-  el.resBadge.textContent = `H3 r${res}`;
   updateTimeDisplay();
 
   try {
@@ -248,35 +237,6 @@ function inspectLatLng(latlng, updateHighlight = true) {
   el.inspector.hidden = false;
 }
 
-function buildVectorBasemap() {
-  const L = globalThis.L;
-  const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const group = L.layerGroup();
-
-  L.polygon(SOUTH_AMERICA_COAST, {
-    color: isDark ? "#475569" : "#64748b",
-    weight: 1.4,
-    fillColor: isDark ? "#131f33" : "#f1f5f9",
-    fillOpacity: 1,
-    interactive: false,
-  }).addTo(group);
-
-  for (const city of REFERENCE_CITIES) {
-    L.circleMarker([city.lat, city.lon], {
-      radius: 2.5,
-      color: isDark ? "#cbd5e1" : "#334155",
-      fillColor: isDark ? "#f8fafc" : "#0f172a",
-      fillOpacity: 0.9,
-      weight: 1,
-      interactive: false,
-    })
-      .bindTooltip(city.name, { permanent: false, direction: "top" })
-      .addTo(group);
-  }
-
-  return group;
-}
-
 function syncBasemap() {
   const L = globalThis.L;
   const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -285,23 +245,15 @@ function syncBasemap() {
     map.removeLayer(tileLayer);
     tileLayer = null;
   }
-  if (vectorBasemapGroup) {
-    map.removeLayer(vectorBasemapGroup);
-    vectorBasemapGroup = null;
-  }
 
-  if (state.liteMap) {
-    vectorBasemapGroup = buildVectorBasemap().addTo(map);
-  } else {
-    tileLayer = L.tileLayer(isDark ? TILE_DARK : TILE_LIGHT, {
-      attribution: "&copy; OpenStreetMap &copy; CARTO &middot; ECMWF Open Data",
-      subdomains: "abcd",
-      maxZoom: 11,
-      minZoom: 3,
-      updateWhenIdle: true,
-      keepBuffer: 1, // Low memory & fewer off-screen tile requests
-    }).addTo(map);
-  }
+  tileLayer = L.tileLayer(isDark ? TILE_DARK : TILE_LIGHT, {
+    attribution: "&copy; OpenStreetMap &copy; CARTO &middot; ECMWF Open Data",
+    subdomains: "abcd",
+    maxZoom: 11,
+    minZoom: 3,
+    updateWhenIdle: true,
+    keepBuffer: 1, // Low memory & fewer off-screen tile requests
+  }).addTo(map);
 }
 
 function togglePlayback(forceState) {
@@ -357,18 +309,6 @@ function bindEvents() {
   });
 
   // Settings controls
-  el.toggleLiteMap.checked = state.liteMap;
-  el.toggleLiteMap.addEventListener("change", (e) => {
-    state.liteMap = e.target.checked;
-    syncBasemap();
-    showToast(state.liteMap ? "Zero-tile vector map enabled" : "Map tiles enabled");
-  });
-
-  el.toggleWindArrows.addEventListener("change", (e) => {
-    state.showWindArrows = e.target.checked;
-    h3Layer.setShowWindArrows(state.showWindArrows);
-  });
-
   el.resolutionSelect.addEventListener("change", (e) => {
     state.resMode = e.target.value;
     renderCurrentView();
