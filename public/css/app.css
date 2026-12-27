@@ -681,7 +681,7 @@
 
 #map .leaflet-control-attribution {
   font-size: 10px;
-  background: var(--surface);
+  background: transparent;
   color: var(--muted);
 }
 
