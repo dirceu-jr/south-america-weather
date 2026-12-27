@@ -82,7 +82,7 @@ function showToast(message, durationMs = 2800) {
 function updateLegend() {
   const meta = LAYER_META[state.layer];
   el.legendTitle.textContent = meta.title;
-  el.legendBar.style.background = legendGradient(state.layer);
+  el.legendBar.style.backgroundImage = legendGradient(state.layer);
   el.legendTicks.replaceChildren(
     ...meta.ticks.map((t) => {
       const span = document.createElement("span");

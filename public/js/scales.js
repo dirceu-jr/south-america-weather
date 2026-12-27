@@ -74,10 +74,8 @@ export function colorForValue(layer, value) {
 
 export function legendGradient(layer) {
   const { stops } = LAYER_META[layer];
-  const min = stops[0][0];
-  const max = stops[stops.length - 1][0];
-  const cssStops = stops.map(([val, [r, g, b]]) => {
-    const pct = Math.round(((val - min) / (max - min)) * 100);
+  const cssStops = stops.map(([, [r, g, b]], idx) => {
+    const pct = Math.round((idx / (stops.length - 1)) * 100);
     return `rgb(${r} ${g} ${b}) ${pct}%`;
   });
   return `linear-gradient(to right, ${cssStops.join(", ")})`;
