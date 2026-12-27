@@ -95,11 +95,15 @@
   <footer class="hud-bottom" aria-label="Forecast timeline">
     <div class="timeline-controls">
       <button type="button" id="btn-play" class="play-btn" aria-label="Play forecast animation" aria-pressed="false">
-        <svg id="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
-        <svg id="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        <svg id="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="8,5 19,12 8,19"/></svg>
+        <svg id="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
       </button>
-      <button type="button" id="btn-prev" class="step-btn" aria-label="Previous 6-hour step">&lsaquo;</button>
-      <button type="button" id="btn-next" class="step-btn" aria-label="Next 6-hour step">&rsaquo;</button>
+      <button type="button" id="btn-prev" class="step-btn" aria-label="Previous 6-hour step">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15,6 9,12 15,18"/></svg>
+      </button>
+      <button type="button" id="btn-next" class="step-btn" aria-label="Next 6-hour step">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9,6 15,12 9,18"/></svg>
+      </button>
     </div>
 
     <div class="timeline-track">

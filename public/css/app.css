@@ -29,8 +29,9 @@
     --radius-md: 12px;
     --radius-pill: 999px;
     --shadow: 0 4px 20px rgba(2, 6, 23, 0.18);
+    --hud-gap: 0.75rem;
     --topbar-height: 3.1rem;
-    --topbar-offset: calc(0.75rem + var(--topbar-height) + 0.5rem);
+    --topbar-offset: calc(var(--hud-gap) + var(--topbar-height) + 0.5rem);
 
     color-scheme: light dark;
     accent-color: var(--brand);
@@ -224,11 +225,20 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+    line-height: 0;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background: transparent;
     cursor: pointer;
     transition: background-color 120ms ease;
+  }
+
+  .icon-btn svg,
+  .step-btn svg,
+  .play-btn svg {
+    display: block;
   }
 
   .icon-btn {
@@ -298,10 +308,11 @@
   /* Legend */
   .legend {
     position: fixed;
-    bottom: 5.4rem;
-    inset-inline-end: 0.75rem;
+    bottom: 1.75rem;
+    inset-inline-end: var(--hud-gap);
     z-index: 450;
     width: 14rem;
+    box-sizing: border-box;
     padding: 0.5rem 0.65rem;
     background: var(--surface);
     backdrop-filter: blur(10px);
@@ -337,12 +348,13 @@
   /* Compact bottom timeline HUD */
   .hud-bottom {
     position: fixed;
-    bottom: 0.75rem;
-    inset-inline: 0.75rem;
+    bottom: var(--hud-gap);
+    inset-inline: var(--hud-gap);
     z-index: 500;
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    box-sizing: border-box;
     max-width: 44rem;
     margin-inline: auto;
     padding: 0.55rem 0.85rem;
@@ -379,10 +391,8 @@
   }
 
   .step-btn {
-    width: 1.85rem;
-    height: 1.85rem;
-    font-size: 1.15rem;
-    line-height: 1;
+    width: 1.95rem;
+    height: 1.95rem;
   }
 
   .timeline-track {
@@ -587,11 +597,10 @@
     box-shadow: var(--shadow);
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 1199px) {
     .legend {
-      inset-inline-end: 0.5rem;
-      bottom: 5.2rem;
-      width: 11.5rem;
+      bottom: 4.95rem;
+      inset-inline-end: max(var(--hud-gap), calc((100vw - 44rem) / 2));
     }
   }
 
@@ -599,6 +608,21 @@
     .hud-top {
       grid-template-columns: auto auto auto;
       justify-content: space-between;
+    }
+
+    .legend {
+      bottom: 4.8rem;
+      inset-inline-end: var(--hud-gap);
+      width: 12rem;
+      padding: 0.35rem 0.55rem;
+    }
+
+    .legend-header {
+      margin-block-end: 0.2rem;
+    }
+
+    .legend-bar {
+      height: 0.45rem;
     }
 
     .brand h1 {
