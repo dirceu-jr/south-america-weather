@@ -27,7 +27,6 @@ GitHub Actions (daily 07:30 UTC)
 - `public/` — Lightweight vanilla HTML/CSS/JS Leaflet + Canvas H3 frontend, self-hosted Leaflet & `h3-js` vendor bundles, and Service Worker.
 - `pipeline/` — Python ingestion package (`weather-ingest`) supporting both live `--source ecmwf` and offline `--source synthetic` South America sample runs.
 - `.github/workflows/daily-ingest.yml` — Scheduled daily ECMWF IFS → H3 → Cloudflare R2 pipeline.
-- `.github/workflows/deploy.yml` — Test + Cloudflare Worker deployment workflow.
 
 ## Quick Start (Local Development)
 
@@ -71,13 +70,11 @@ uv run pytest ../tests -v
    ```bash
    npx wrangler r2 bucket create south-america-weather-data
    ```
-2. Add repository secrets in GitHub (`Settings → Secrets and variables → Actions`):
-   - `CLOUDFLARE_API_TOKEN` — Workers Scripts & Assets deploy permission
-   - `CLOUDFLARE_ACCOUNT_ID` — Your Cloudflare Account ID
+2. Add repository secrets in GitHub (`Settings → Secrets and variables → Actions`) for the daily R2 ingest workflow:
    - `R2_ACCOUNT_ID` — Your Cloudflare Account ID
    - `R2_ACCESS_KEY_ID` — R2 API token Access Key ID (Object Read & Write on `south-america-weather-data`)
    - `R2_SECRET_ACCESS_KEY` — R2 API token Secret Access Key
-3. Deploy the Worker (`uv run pywrangler deploy` or push to `main`) and trigger **Daily ECMWF IFS Ingest** from the Actions tab for the initial load.
+3. Deploy the Worker locally (`uv run pywrangler deploy`) and trigger **Daily ECMWF IFS Ingest** from the Actions tab for the initial load.
 
 ## API Endpoints
 
