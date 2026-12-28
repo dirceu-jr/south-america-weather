@@ -206,6 +206,57 @@
     justify-self: end;
   }
 
+  .lang-control {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    flex-shrink: 0;
+    height: 2rem;
+    padding-inline: 0.48rem 0.42rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text);
+    transition: background-color 120ms ease;
+  }
+
+  .lang-control:hover {
+    background: color-mix(in srgb, var(--text) 8%, transparent);
+  }
+
+  .lang-control:has(:focus-visible) {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .lang-code {
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    pointer-events: none;
+  }
+
+  .lang-icon,
+  .lang-chevron {
+    display: block;
+    flex-shrink: 0;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .lang-select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 0.875rem;
+  }
+
   .pill {
     font-size: 0.72rem;
     font-weight: 600;
@@ -608,8 +659,22 @@
 
   @media (max-width: 520px) {
     .hud-top {
-      grid-template-columns: auto auto auto;
-      justify-content: space-between;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 0.45rem;
+    }
+
+    .lang-control {
+      gap: 0.22rem;
+      padding-inline: 0.4rem 0.34rem;
+    }
+
+    .lang-code {
+      font-size: 0.74rem;
+    }
+
+    .lang-icon {
+      width: 13px;
+      height: 13px;
     }
 
     .legend {

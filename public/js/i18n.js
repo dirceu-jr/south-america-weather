@@ -8,6 +8,11 @@
 
 export const SUPPORTED_LOCALES = ["es-419", "pt-BR", "en-US"];
 export const DEFAULT_LOCALE = "en-US";
+export const LOCALE_SHORT_CODES = {
+  "es-419": "ES",
+  "pt-BR": "PT",
+  "en-US": "EN",
+};
 const STORAGE_KEY = "saw:locale";
 
 export const MESSAGES = {

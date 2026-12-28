@@ -6,6 +6,7 @@
 import { decodeFrame, decodeGrid } from "./decoder.js";
 import { createH3CanvasLayer, precomputeGridGeometry } from "./h3-layer.js";
 import {
+  LOCALE_SHORT_CODES,
   applyTranslations,
   formatNumber,
   formatValidDate,
@@ -58,6 +59,7 @@ const el = {
   insRain: document.getElementById("ins-rain"),
   insWind: document.getElementById("ins-wind"),
   insClose: document.getElementById("ins-close"),
+  langCode: document.getElementById("lang-code"),
   languageSelect: document.getElementById("language-select"),
   resolutionSelect: document.getElementById("resolution-select"),
   cityList: document.getElementById("city-list"),
@@ -117,6 +119,9 @@ function applyLocale(nextLocale, { persist = true } = {}) {
   applyTranslations(document, locale);
   if (el.languageSelect) {
     el.languageSelect.value = locale;
+  }
+  if (el.langCode) {
+    el.langCode.textContent = LOCALE_SHORT_CODES[locale] ?? "EN";
   }
   updatePlayButtonLabel();
   updateLegend();
