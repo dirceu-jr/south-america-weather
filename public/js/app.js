@@ -5,7 +5,16 @@
 
 import { decodeFrame, decodeGrid } from "./decoder.js";
 import { createH3CanvasLayer, precomputeGridGeometry } from "./h3-layer.js";
-import { LAYER_META, formatBytes, legendGradient, windCompass } from "./scales.js";
+import {
+  applyTranslations,
+  formatNumber,
+  formatValidDate,
+  getLocale,
+  setLocale,
+  t,
+  translateSourceLabel,
+} from "./i18n.js";
+import { LAYER_META, formatBytes, formatLegendTicks, legendGradient, windCompass } from "./scales.js";
 
 // Feature-detect native Popover API and conditionally load polyfill only if missing
 if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
@@ -49,6 +58,7 @@ const el = {
   insRain: document.getElementById("ins-rain"),
   insWind: document.getElementById("ins-wind"),
   insClose: document.getElementById("ins-close"),
+  languageSelect: document.getElementById("language-select"),
   resolutionSelect: document.getElementById("resolution-select"),
   cityList: document.getElementById("city-list"),
   metaModel: document.getElementById("meta-model"),
@@ -64,7 +74,7 @@ let h3Layer = null;
 
 function trackBytes(size) {
   state.bytesTransferred += size;
-  el.metaBytes.textContent = formatBytes(state.bytesTransferred);
+  el.metaBytes.textContent = formatBytes(state.bytesTransferred, getLocale());
 }
 
 function showToast(message, durationMs = 2800) {
@@ -78,15 +88,48 @@ function showToast(message, durationMs = 2800) {
 
 function updateLegend() {
   const meta = LAYER_META[state.layer];
-  el.legendTitle.textContent = meta.title;
+  const locale = getLocale();
+  el.legendTitle.textContent = t(meta.titleKey, null, locale);
   el.legendBar.style.backgroundImage = legendGradient(state.layer);
   el.legendTicks.replaceChildren(
-    ...meta.ticks.map((t) => {
+    ...formatLegendTicks(state.layer, locale).map((tick) => {
       const span = document.createElement("span");
-      span.textContent = t;
+      span.textContent = tick;
       return span;
     })
   );
+}
+
+function updatePlayButtonLabel() {
+  el.btnPlay.setAttribute("aria-label", t(state.playing ? "aria.pause" : "aria.play"));
+}
+
+function syncLeafletAttribution() {
+  if (!map) return;
+  const title = t("aria.leafletTitle").replaceAll('"', "&quot;");
+  map.attributionControl?.setPrefix(
+    `<a href="https://leafletjs.com" title="${title}">Leaflet</a>`
+  );
+}
+
+function applyLocale(nextLocale, { persist = true } = {}) {
+  const locale = setLocale(nextLocale, { persist });
+  applyTranslations(document, locale);
+  if (el.languageSelect) {
+    el.languageSelect.value = locale;
+  }
+  updatePlayButtonLabel();
+  updateLegend();
+  syncLeafletAttribution();
+  el.metaBytes.textContent = formatBytes(state.bytesTransferred, locale);
+
+  if (state.manifest) {
+    el.metaSource.textContent = translateSourceLabel(state.manifest.source, locale);
+    updateTimeDisplay();
+  }
+  if (state.pinnedCell) {
+    inspectLatLng(state.pinnedCell, false);
+  }
 }
 
 function syncSliderFallback() {
@@ -102,14 +145,7 @@ function updateTimeDisplay() {
   const step = state.manifest.steps[state.stepIndex];
   const runMs = Date.parse(state.manifest.run_time);
   const validDate = new Date(runMs + step * 3600_000);
-  const formatted = new Intl.DateTimeFormat(undefined, {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(validDate);
-  el.validTime.textContent = formatted;
+  el.validTime.textContent = formatValidDate(validDate, getLocale());
   el.validTime.dateTime = validDate.toISOString();
   el.stepOffset.textContent = `+${step}h`;
   el.stepSlider.value = String(state.stepIndex);
@@ -200,7 +236,7 @@ async function renderCurrentView() {
       }
     }
   } catch (err) {
-    showToast(`Failed to load forecast frame: ${err.message}`);
+    showToast(t("error.frameLoad", { detail: err.message }));
   }
 }
 
@@ -221,16 +257,22 @@ function inspectLatLng(latlng, updateHighlight = true) {
   }
 
   if (updateHighlight) h3Layer.setHighlight(idx);
-  const t = frame.t2m[idx];
-  const p = frame.tp[idx];
-  const w = frame.windKmh[idx];
-  const dir = windCompass(frame.u10[idx], frame.v10[idx]);
+  const locale = getLocale();
+  const t2m = frame.t2m[idx];
+  const tp = frame.tp[idx];
+  const wind = frame.windKmh[idx];
+  const dir = windCompass(frame.u10[idx], frame.v10[idx], locale);
 
-  el.insCoords.textContent = `${latlng.lat.toFixed(2)}°, ${latlng.lng.toFixed(2)}°`;
+  const fmtCoord = (v) => formatNumber(v, { minimumFractionDigits: 2, maximumFractionDigits: 2 }, locale);
+  const fmtOneDec = (v) => formatNumber(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 }, locale);
+
+  el.insCoords.textContent = `${fmtCoord(latlng.lat)}°, ${fmtCoord(latlng.lng)}°`;
   el.insCell.textContent = cell;
-  el.insTemp.textContent = Number.isNaN(t) ? "--" : `${t.toFixed(1)} °C`;
-  el.insRain.textContent = Number.isNaN(p) ? "--" : `${p.toFixed(1)} mm`;
-  el.insWind.textContent = Number.isNaN(w) ? "--" : `${Math.round(w)} km/h ${dir}`;
+  el.insTemp.textContent = Number.isNaN(t2m) ? "--" : `${fmtOneDec(t2m)} °C`;
+  el.insRain.textContent = Number.isNaN(tp) ? "--" : `${fmtOneDec(tp)} mm`;
+  el.insWind.textContent = Number.isNaN(wind)
+    ? "--"
+    : `${formatNumber(Math.round(wind), {}, locale)} km/h ${dir}`;
   el.inspector.hidden = false;
 }
 
@@ -257,7 +299,7 @@ function togglePlayback(forceState) {
   const next = typeof forceState === "boolean" ? forceState : !state.playing;
   state.playing = next;
   el.btnPlay.setAttribute("aria-pressed", String(next));
-  el.btnPlay.setAttribute("aria-label", next ? "Pause forecast animation" : "Play forecast animation");
+  updatePlayButtonLabel();
 
   clearInterval(state.playTimer);
   if (next && state.manifest) {
@@ -304,6 +346,10 @@ function bindEvents() {
   });
 
   // Settings controls
+  el.languageSelect?.addEventListener("change", (e) => {
+    applyLocale(e.target.value, { persist: true });
+  });
+
   el.resolutionSelect.addEventListener("change", (e) => {
     state.resMode = e.target.value;
     renderCurrentView();
@@ -374,14 +420,10 @@ async function init() {
     maxBounds: [[-62, -92], [20, -24]],
     maxBoundsViscosity: 0.7,
   });
-  map.attributionControl?.setPrefix(
-    '<a href="https://leafletjs.com" title="A JavaScript library for interactive maps">Leaflet</a>'
-  );
-
   syncBasemap();
   h3Layer = createH3CanvasLayer();
   h3Layer.addTo(map);
-  updateLegend();
+  applyLocale(getLocale(), { persist: false });
   bindEvents();
 
   // Register lightweight Service Worker for immutable forecast caching
@@ -398,12 +440,12 @@ async function init() {
 
     el.stepSlider.max = String(Math.max(0, state.manifest.steps.length - 1));
     el.metaModel.textContent = state.manifest.model;
-    el.metaSource.textContent = state.manifest.source;
+    el.metaSource.textContent = translateSourceLabel(state.manifest.source, getLocale());
     el.metaRun.textContent = state.manifest.run_time;
 
     await renderCurrentView();
   } catch (err) {
-    showToast(`Unable to load forecast manifest: ${err.message}`, 6000);
+    showToast(t("error.manifestLoad", { detail: err.message }), 6000);
   }
 }
 

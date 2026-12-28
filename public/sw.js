@@ -5,7 +5,7 @@
  *  - NetworkFirst for HTML navigation
  */
 
-const SHELL_CACHE = "south-america-weather-shell-v1";
+const SHELL_CACHE = "south-america-weather-shell-v2";
 const DATA_CACHE = "south-america-weather-data-v1";
 const MAX_DATA_ENTRIES = 80;
 
@@ -21,6 +21,7 @@ self.addEventListener("install", (event) => {
         "/js/app.js",
         "/js/decoder.js",
         "/js/h3-layer.js",
+        "/js/i18n.js",
         "/js/scales.js",
       ])
     )

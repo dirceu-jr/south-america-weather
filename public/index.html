@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,33 +21,33 @@
   <script type="module" src="/js/app.js"></script>
 </head>
 <body>
-  <header class="hud-top" aria-label="Weather controls">
+  <header class="hud-top" aria-label="Weather controls" data-i18n-aria="aria.controls">
     <div class="brand">
       <svg class="brand-mark" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true">
         <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="2.5"/>
         <circle cx="16" cy="16" r="5" fill="currentColor"/>
       </svg>
-      <h1>South America Weather</h1>
+      <h1 data-i18n="brand.name">South America Weather</h1>
     </div>
 
-    <fieldset class="layer-tabs" aria-label="Weather layer">
-      <legend class="visually-hidden">Select forecast variable</legend>
+    <fieldset class="layer-tabs" aria-label="Weather layer" data-i18n-aria="aria.layer">
+      <legend class="visually-hidden" data-i18n="aria.selectVariable">Select forecast variable</legend>
       <label class="tab">
         <input type="radio" name="layer" value="tp" checked>
-        <span>Rain</span>
+        <span data-i18n="layer.tp">Rain</span>
       </label>
       <label class="tab">
         <input type="radio" name="layer" value="t2m">
-        <span>Temp</span>
+        <span data-i18n="layer.t2m">Temp</span>
       </label>
       <label class="tab">
         <input type="radio" name="layer" value="wind">
-        <span>Wind</span>
+        <span data-i18n="layer.wind">Wind</span>
       </label>
     </fieldset>
 
     <div class="hud-actions">
-      <button type="button" class="icon-btn" id="info-btn" popovertarget="settings-popover" aria-label="Settings, cities, and data usage">
+      <button type="button" class="icon-btn" id="info-btn" popovertarget="settings-popover" aria-label="Options, cities, and data usage" data-i18n-aria="aria.settingsBtn">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
         </svg>
@@ -55,34 +55,34 @@
     </div>
   </header>
 
-  <main aria-label="South America H3 weather map">
-    <div id="map" role="application" aria-label="Interactive weather map of South America"></div>
+  <main aria-label="South America H3 weather map" data-i18n-aria="aria.main">
+    <div id="map" role="application" aria-label="Interactive weather map of South America" data-i18n-aria="aria.map"></div>
 
     <!-- Compact hover / tap cell readout -->
-    <aside id="inspector" class="inspector" hidden aria-live="polite" aria-label="Selected cell forecast">
+    <aside id="inspector" class="inspector" hidden aria-live="polite" aria-label="Selected cell forecast" data-i18n-aria="aria.inspector">
       <div class="inspector-head">
         <strong id="ins-coords">--</strong>
         <span id="ins-cell" class="mono"></span>
-        <button type="button" id="ins-close" class="close-btn" aria-label="Close cell readout">&times;</button>
+        <button type="button" id="ins-close" class="close-btn" aria-label="Close cell readout" data-i18n-aria="aria.closeInspector">&times;</button>
       </div>
       <dl class="inspector-grid">
         <div>
-          <dt>Temp</dt>
+          <dt data-i18n="inspector.temp">Temp</dt>
           <dd id="ins-temp">--</dd>
         </div>
         <div>
-          <dt>Rain (6h)</dt>
+          <dt data-i18n="inspector.rain">Rain (6h)</dt>
           <dd id="ins-rain">--</dd>
         </div>
         <div>
-          <dt>Wind</dt>
+          <dt data-i18n="inspector.wind">Wind</dt>
           <dd id="ins-wind">--</dd>
         </div>
       </dl>
     </aside>
 
     <!-- Compact color legend -->
-    <aside class="legend" aria-label="Color scale">
+    <aside class="legend" aria-label="Color scale" data-i18n-aria="aria.legend">
       <div class="legend-header">
         <span id="legend-title">Rain (mm / 6h)</span>
       </div>
@@ -92,70 +92,78 @@
   </main>
 
   <!-- Compact bottom forecast timeline -->
-  <footer class="hud-bottom" aria-label="Forecast timeline">
+  <footer class="hud-bottom" aria-label="Forecast timeline" data-i18n-aria="aria.timeline">
     <div class="timeline-controls">
       <button type="button" id="btn-play" class="play-btn" aria-label="Play forecast animation" aria-pressed="false">
         <svg id="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="8,5 19,12 8,19"/></svg>
         <svg id="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
       </button>
-      <button type="button" id="btn-prev" class="step-btn" aria-label="Previous 6-hour step">
+      <button type="button" id="btn-prev" class="step-btn" aria-label="Previous 6-hour step" data-i18n-aria="aria.prevStep">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15,6 9,12 15,18"/></svg>
       </button>
-      <button type="button" id="btn-next" class="step-btn" aria-label="Next 6-hour step">
+      <button type="button" id="btn-next" class="step-btn" aria-label="Next 6-hour step" data-i18n-aria="aria.nextStep">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9,6 15,12 9,18"/></svg>
       </button>
     </div>
 
     <div class="timeline-track">
       <div class="timeline-labels">
-        <time id="valid-time">Loading forecast…</time>
+        <time id="valid-time" data-i18n="timeline.loading">Loading forecast…</time>
         <span id="step-offset" class="mono">+6h</span>
       </div>
-      <label class="visually-hidden" for="step-slider">Forecast time step</label>
+      <label class="visually-hidden" for="step-slider" data-i18n="aria.stepSlider">Forecast time step</label>
       <input type="range" id="step-slider" min="0" max="19" step="1" value="0">
     </div>
   </footer>
 
-  <!-- Native Popover drawer for Data Saver, Quick Cities, and Model Roadmap -->
-  <section id="settings-popover" popover="auto" class="panel" aria-label="Options and forecast details">
+  <!-- Native Popover drawer for Language, Resolution, Quick Cities, and Model Details -->
+  <section id="settings-popover" popover="auto" class="panel" aria-label="Options and forecast details" data-i18n-aria="aria.optionsPanel">
     <div class="panel-head">
-      <h2>Options &amp; Info</h2>
-      <button type="button" class="close-btn" popovertarget="settings-popover" popovertargetaction="hide" aria-label="Close options">&times;</button>
+      <h2 data-i18n="panel.title">Options &amp; Info</h2>
+      <button type="button" class="close-btn" popovertarget="settings-popover" popovertargetaction="hide" aria-label="Close options" data-i18n-aria="aria.closeOptions">&times;</button>
     </div>
 
     <div class="panel-group">
       <div class="select-row">
-        <label for="resolution-select">H3 Resolution</label>
+        <label for="language-select" data-i18n="panel.language">Language</label>
+        <select id="language-select">
+          <option value="es-419" lang="es-419">Español (Sudamérica)</option>
+          <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+          <option value="en-US" lang="en-US">English (US)</option>
+        </select>
+      </div>
+      <div class="select-row">
+        <label for="resolution-select" data-i18n="panel.resolution">H3 Resolution</label>
         <select id="resolution-select">
-          <option value="auto" selected>Auto (r3 overview / r4 zoom)</option>
-          <option value="3">Force H3 r3 (~60 km, lightest)</option>
-          <option value="4">Force H3 r4 (~22 km, detailed)</option>
+          <option value="auto" selected data-i18n="panel.resAuto">Auto (r3 overview / r4 zoom)</option>
+          <option value="3" data-i18n="panel.res3">Force H3 r3 (~60 km, lightest)</option>
+          <option value="4" data-i18n="panel.res4">Force H3 r4 (~22 km, detailed)</option>
         </select>
       </div>
     </div>
 
     <div class="panel-group">
-      <h3>Quick Jump</h3>
+      <h3 data-i18n="panel.quickJump">Quick Jump</h3>
       <ul class="city-list" id="city-list">
-        <li><button type="button" data-lat="-23.55" data-lon="-46.63" data-zoom="7">São Paulo</button></li>
-        <li><button type="button" data-lat="-22.91" data-lon="-43.17" data-zoom="7">Rio de Janeiro</button></li>
-        <li><button type="button" data-lat="-34.60" data-lon="-58.38" data-zoom="7">Buenos Aires</button></li>
-        <li><button type="button" data-lat="4.71" data-lon="-74.07" data-zoom="7">Bogotá</button></li>
-        <li><button type="button" data-lat="-12.05" data-lon="-77.04" data-zoom="7">Lima</button></li>
-        <li><button type="button" data-lat="-33.45" data-lon="-70.67" data-zoom="7">Santiago</button></li>
-        <li><button type="button" data-lat="-3.12" data-lon="-60.02" data-zoom="6">Manaus</button></li>
-        <li><button type="button" data-lat="-18.0" data-lon="-60.0" data-zoom="4">South America</button></li>
+        <li><button type="button" data-lat="-23.55" data-lon="-46.63" data-zoom="7" data-i18n="city.saoPaulo">São Paulo</button></li>
+        <li><button type="button" data-lat="-22.91" data-lon="-43.17" data-zoom="7" data-i18n="city.rio">Rio de Janeiro</button></li>
+        <li><button type="button" data-lat="-34.60" data-lon="-58.38" data-zoom="7" data-i18n="city.buenosAires">Buenos Aires</button></li>
+        <li><button type="button" data-lat="4.71" data-lon="-74.07" data-zoom="7" data-i18n="city.bogota">Bogotá</button></li>
+        <li><button type="button" data-lat="-12.05" data-lon="-77.04" data-zoom="7" data-i18n="city.lima">Lima</button></li>
+        <li><button type="button" data-lat="-33.45" data-lon="-70.67" data-zoom="7" data-i18n="city.santiago">Santiago</button></li>
+        <li><button type="button" data-lat="-3.12" data-lon="-60.02" data-zoom="6" data-i18n="city.manaus">Manaus</button></li>
+        <li><button type="button" data-lat="-18.0" data-lon="-60.0" data-zoom="4" data-i18n="city.southAmerica">South America</button></li>
       </ul>
     </div>
 
     <details class="panel-details">
-      <summary>Model &amp; Bandwidth Details</summary>
+      <summary data-i18n="panel.detailsSummary">Model &amp; Bandwidth Details</summary>
       <dl class="meta-list">
-        <div><dt>Active Model</dt><dd id="meta-model">ECMWF IFS 0.25°</dd></div>
-        <div><dt>Source</dt><dd id="meta-source">--</dd></div>
-        <div><dt>Run Time</dt><dd id="meta-run">--</dd></div>
-        <div><dt>Wire Format</dt><dd>WLG1/WLF1 int16 columnar H3</dd></div>
-        <div><dt>Session Data</dt><dd id="meta-bytes">0 KB</dd></div>
+        <div><dt data-i18n="panel.metaModel">Active Model</dt><dd id="meta-model">ECMWF IFS 0.25°</dd></div>
+        <div><dt data-i18n="panel.metaSource">Source</dt><dd id="meta-source">--</dd></div>
+        <div><dt data-i18n="panel.metaRun">Run Time</dt><dd id="meta-run">--</dd></div>
+        <div><dt data-i18n="panel.metaWire">Wire Format</dt><dd data-i18n="panel.wireFormatValue">WLG1/WLF1 int16 columnar H3</dd></div>
+        <div><dt data-i18n="panel.metaBytes">Session Data</dt><dd id="meta-bytes">0 KB</dd></div>
       </dl>
     </details>
   </section>

@@ -2,10 +2,20 @@
  * Meteorological color scales and compact formatting helpers.
  */
 
+import { COMPASS_LABELS, DEFAULT_LOCALE, formatNumber } from "./i18n.js";
+
 export const LAYER_META = {
   tp: {
+    titleKey: "legend.tp",
     title: "Rain (mm / 6h)",
-    ticks: ["0.5", "2", "6", "15", "30", "50+"],
+    ticks: [
+      { value: 0.5 },
+      { value: 2 },
+      { value: 6 },
+      { value: 15 },
+      { value: 30 },
+      { value: 50, suffix: "+" },
+    ],
     stops: [
       [0.3, [125, 211, 252, 0.42]],
       [2.0, [56, 189, 248, 0.62]],
@@ -16,8 +26,16 @@ export const LAYER_META = {
     ],
   },
   t2m: {
+    titleKey: "legend.t2m",
     title: "Temperature (°C)",
-    ticks: ["-5°", "5°", "15°", "25°", "32°", "40°"],
+    ticks: [
+      { value: -5, suffix: "°" },
+      { value: 5, suffix: "°" },
+      { value: 15, suffix: "°" },
+      { value: 25, suffix: "°" },
+      { value: 32, suffix: "°" },
+      { value: 40, suffix: "°" },
+    ],
     stops: [
       [-8, [99, 102, 241, 0.72]],
       [0, [56, 189, 248, 0.72]],
@@ -29,8 +47,16 @@ export const LAYER_META = {
     ],
   },
   wind: {
+    titleKey: "legend.wind",
     title: "Wind Speed (km/h)",
-    ticks: ["0", "15", "30", "50", "70", "90+"],
+    ticks: [
+      { value: 0 },
+      { value: 15 },
+      { value: 30 },
+      { value: 50 },
+      { value: 70 },
+      { value: 90, suffix: "+" },
+    ],
     stops: [
       [0, [148, 163, 184, 0.28]],
       [15, [45, 212, 191, 0.56]],
@@ -41,6 +67,11 @@ export const LAYER_META = {
     ],
   },
 };
+
+export function formatLegendTicks(layer, locale = DEFAULT_LOCALE) {
+  const { ticks } = LAYER_META[layer];
+  return ticks.map(({ value, suffix = "" }) => `${formatNumber(value, {}, locale)}${suffix}`);
+}
 
 export function colorForValue(layer, value) {
   if (Number.isNaN(value)) return null;
@@ -81,20 +112,21 @@ export function legendGradient(layer) {
   return `linear-gradient(to right, ${cssStops.join(", ")})`;
 }
 
-const COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
-
 /**
- * Convert meteorological (u, v) wind vector (m/s) to "blowing from" compass label.
+ * Convert meteorological (u, v) wind vector (m/s) to localized "blowing from" compass label.
  */
-export function windCompass(u, v) {
+export function windCompass(u, v, locale = DEFAULT_LOCALE) {
   if (Number.isNaN(u) || Number.isNaN(v)) return "";
+  const compass = COMPASS_LABELS[locale] ?? COMPASS_LABELS[DEFAULT_LOCALE];
   const deg = (Math.atan2(-u, -v) * 180) / Math.PI;
   const norm = (deg + 360) % 360;
-  return COMPASS[Math.round(norm / 45) % 8];
+  return compass[Math.round(norm / 45) % 8];
 }
 
-export function formatBytes(bytes) {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+export function formatBytes(bytes, locale = DEFAULT_LOCALE) {
+  if (bytes < 1024) return `${formatNumber(bytes, {}, locale)} B`;
+  if (bytes < 1024 * 1024) {
+    return `${formatNumber(bytes / 1024, { minimumFractionDigits: 1, maximumFractionDigits: 1 }, locale)} KB`;
+  }
+  return `${formatNumber(bytes / (1024 * 1024), { minimumFractionDigits: 2, maximumFractionDigits: 2 }, locale)} MB`;
 }
