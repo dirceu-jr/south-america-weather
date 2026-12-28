@@ -1,6 +1,6 @@
 {
-  "name": "Weather Lite",
-  "short_name": "Weather Lite",
+  "name": "South America Weather",
+  "short_name": "SA Weather",
   "description": "Low-bandwidth South America weather forecast powered by ECMWF IFS and Uber H3",
   "start_url": "/",
   "display": "standalone",

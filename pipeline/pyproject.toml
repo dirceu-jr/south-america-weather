@@ -1,7 +1,7 @@
 [project]
-name = "weather-lite-pipeline"
+name = "south-america-weather-pipeline"
 version = "0.1.0"
-description = "Daily ECMWF IFS Open Data -> Uber H3 compact binary ingestion pipeline for Weather Lite"
+description = "Daily ECMWF IFS Open Data -> Uber H3 compact binary ingestion pipeline for South America Weather"
 requires-python = ">=3.11"
 dependencies = [
     "h3>=4.1.0",

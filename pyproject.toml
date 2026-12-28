@@ -1,7 +1,7 @@
 [project]
-name = "weather-lite"
+name = "south-america-weather"
 version = "0.1.0"
-description = "Weather Lite — Low-bandwidth South America ECMWF IFS + H3 web app on Cloudflare Python Workers"
+description = "South America Weather — Low-bandwidth South America ECMWF IFS + H3 web app on Cloudflare Python Workers"
 requires-python = ">=3.13"
 dependencies = []
 

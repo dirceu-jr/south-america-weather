@@ -1,5 +1,5 @@
 /**
- * Weather Lite — Main application controller.
+ * South America Weather — Main application controller.
  * Focused on minimal network usage, fast startup, and smooth H3 forecast playback.
  */
 

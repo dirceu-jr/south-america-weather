@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "weather-lite",
+  "name": "south-america-weather",
   "main": "src/entry.py",
   "compatibility_date": "2026-10-30",
   "compatibility_flags": ["python_workers"],
@@ -11,7 +11,7 @@
   "r2_buckets": [
     {
       "binding": "WEATHER_BUCKET",
-      "bucket_name": "weather-lite-data"
+      "bucket_name": "south-america-weather-data"
     }
   ],
   "vars": {

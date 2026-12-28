@@ -1,5 +1,5 @@
 /**
- * Zero-copy binary decoders for Weather Lite WLG1 (H3 grid) and WLF1 (weather frame).
+ * Zero-copy binary decoders for South America Weather WLG1 (H3 grid) and WLF1 (weather frame).
  */
 
 const MISSING_I16 = -32768;

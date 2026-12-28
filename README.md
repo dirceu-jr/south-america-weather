@@ -1,4 +1,4 @@
-# Weather Lite
+# South America Weather
 
 Low-bandwidth, fast-loading South America weather forecast web application powered by **ECMWF IFS 0.25° Open Data**, **Uber H3** (resolutions 3 & 4), **Leaflet**, and **Cloudflare Python Workers + R2**.
 
@@ -69,13 +69,13 @@ uv run pytest ../tests -v
 
 1. Create the R2 bucket:
    ```bash
-   npx wrangler r2 bucket create weather-lite-data
+   npx wrangler r2 bucket create south-america-weather-data
    ```
 2. Add repository secrets in GitHub (`Settings → Secrets and variables → Actions`):
    - `CLOUDFLARE_API_TOKEN` — Workers Scripts & Assets deploy permission
    - `CLOUDFLARE_ACCOUNT_ID` — Your Cloudflare Account ID
    - `R2_ACCOUNT_ID` — Your Cloudflare Account ID
-   - `R2_ACCESS_KEY_ID` — R2 API token Access Key ID (Object Read & Write on `weather-lite-data`)
+   - `R2_ACCESS_KEY_ID` — R2 API token Access Key ID (Object Read & Write on `south-america-weather-data`)
    - `R2_SECRET_ACCESS_KEY` — R2 API token Secret Access Key
 3. Deploy the Worker (`uv run pywrangler deploy` or push to `main`) and trigger **Daily ECMWF IFS Ingest** from the Actions tab for the initial load.
 

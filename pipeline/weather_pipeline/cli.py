@@ -1,4 +1,4 @@
-"""CLI for building Weather Lite H3 forecast artifacts and uploading to R2."""
+"""CLI for building South America Weather H3 forecast artifacts and uploading to R2."""
 
 from __future__ import annotations
 
@@ -107,7 +107,7 @@ def write_forecast_bundle(
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Weather Lite ECMWF IFS -> H3 ingestion CLI")
+    parser = argparse.ArgumentParser(description="South America Weather ECMWF IFS -> H3 ingestion CLI")
     parser.add_argument(
         "--source",
         choices=("ecmwf", "synthetic"),
@@ -141,7 +141,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--date", type=str, default=None, help="Optional ECMWF run date YYYY-MM-DD")
     parser.add_argument("--time", type=int, default=None, choices=(0, 6, 12, 18), help="Optional ECMWF cycle UTC")
     parser.add_argument("--upload-r2", action="store_true", help="Upload output directory to Cloudflare R2")
-    parser.add_argument("--r2-bucket", type=str, default="weather-lite-data", help="Cloudflare R2 bucket name")
+    parser.add_argument("--r2-bucket", type=str, default="south-america-weather-data", help="Cloudflare R2 bucket name")
     parser.add_argument("--keep-runs", type=int, default=5, help="Number of historical runs to retain in R2")
     return parser.parse_args(argv)
 

@@ -1,4 +1,4 @@
-"""Pure-Python request validation, routing, and cache-header helpers for Weather Lite Worker.
+"""Pure-Python request validation, routing, and cache-header helpers for South America Weather Worker.
 
 Kept free of runtime-only imports (`workers`) so every route rule, cache policy,
 ETag check, and key sanitization path can be unit-tested in standard Python.

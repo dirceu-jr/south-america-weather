@@ -1,4 +1,4 @@
-"""Weather Lite Cloudflare Python Worker (no FastAPI).
+"""South America Weather Cloudflare Python Worker (no FastAPI).
 
 Serves:
   - /api/v1/health                -> Worker & binding status
@@ -71,7 +71,7 @@ class Default(WorkerEntrypoint):
             return _json_response(
                 {
                     "ok": True,
-                    "service": "weather-lite",
+                    "service": "south-america-weather",
                     "default_model": default_model,
                     "r2_bound": has_bucket,
                 },

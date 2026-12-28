@@ -1,12 +1,12 @@
 /**
- * Weather Lite Service Worker:
+ * South America Weather Service Worker:
  *  - CacheFirst for immutable versioned forecast binaries (/api/v1/data/runs/*) & vendor assets
  *  - StaleWhileRevalidate for /api/v1/latest & /api/v1/models
  *  - NetworkFirst for HTML navigation
  */
 
-const SHELL_CACHE = "weather-lite-shell-v2";
-const DATA_CACHE = "weather-lite-data-v1";
+const SHELL_CACHE = "south-america-weather-shell-v1";
+const DATA_CACHE = "south-america-weather-data-v1";
 const MAX_DATA_ENTRIES = 80;
 
 self.addEventListener("install", (event) => {
